@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>라이스페이퍼 - 한 달 밥값을 가볍게</title>
+<meta name="description" content="오늘 점심, 얼마까지 괜찮은지 알려 드려요.">
+<link rel="canonical" href="https://ricepaper.co.kr/">
+<link rel="icon" href="/favicon.png">
+<!-- 카톡 등에서 주소 아래에 보이는 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ricepaper.co.kr/">
+<meta property="og:title" content="라이스페이퍼 - 한 달 밥값을 가볍게">
+<meta property="og:description" content="오늘 점심, 얼마까지 괜찮은지 알려 드려요.">
+<meta property="og:image" content="https://ricepaper.co.kr/og.png">
+<meta name="theme-color" content="#F2F4F6">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    background: #F2F4F6; color: #191F28; word-break: keep-all; text-align: center;
+    font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  main { width: 100%; max-width: 380px; padding: 40px 24px 24px; border-radius: 24px; background: #fff; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { margin-top: 20px; font-size: 24px; line-height: 1.4; }
+  p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: #4E5968; }
+  nav { display: grid; gap: 10px; margin-top: 28px; }
+  a { display: block; padding: 16px; border-radius: 16px; font-size: 16px; font-weight: 600; text-decoration: none;
+    background: #F2F4F6; color: #191F28; }
+  a.main { background: #C4532B; color: #fff; }
+  a:focus-visible { outline: 3px solid #191F28; outline-offset: 2px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icon.png" alt="">
+  <h1>한 달 밥값을 가볍게,<br>라이스페이퍼</h1>
+  <p>오늘 점심, 얼마까지 괜찮은지 알려 드려요.</p>
+  <nav>
+    <a id="ios" href="https://apps.apple.com/kr/app/id6839638300">App Store에서 받기</a>
+    <a id="android" href="https://play.google.com/store/apps/details?id=kr.co.ricepaper.app">Google Play에서 받기</a>
+  </nav>
+</main>
+<script>
+  // 폰이면 맞는 스토어로 바로 보낸다. 카톡·인스타 안의 브라우저가 막으면 남은 버튼을 누르면 된다.
+  (function () {
+    var ua = navigator.userAgent;
+    // 아이패드는 자신을 Mac 이라고 알려서 터치가 되는지로 가린다.
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var mine = /Android/.test(ua) ? 'android' : ios ? 'ios' : null;
+    if (!mine) return;
+    var link = document.getElementById(mine);
+    link.className = 'main';
+    link.textContent = '앱 받기';
+    document.getElementById(mine === 'ios' ? 'android' : 'ios').hidden = true;
+    location.href = link.href;
+  })();
+</script>
+</body>
+</html>
