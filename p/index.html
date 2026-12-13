@@ -27,6 +27,9 @@
   ol:empty { display: none; }
   li a { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 20px; color: inherit; text-decoration: none; }
   li a:active { opacity: .7; }
+  .icon { flex: none; width: 44px; height: 44px; padding: 9px; border-radius: 14px; background: #F2F4F6; }
+  /* 검은 그림을 앱과 같은 짙은 회색으로 보이게 한다. */
+  .icon img { display: block; width: 26px; height: 26px; opacity: .7; }
   .text { flex: 1; min-width: 0; }
   .name { font-size: 17px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
   .meta { margin-top: 2px; font-size: 14px; color: #6B7684; }
@@ -54,6 +57,28 @@
   var SERVERS = {
     prod: { url: 'https://iyxndxitdxvpfaonxjsl.supabase.co', key: 'sb_publishable_9WKYmaI4lRrHLScDMCLuQw_L9We5kba' },
     dev: { url: 'https://vzfumcqixlsyjoiftrbw.supabase.co', key: 'sb_publishable_VERfQfyo5N30x6TlLcL0dA_XiUTBEDR' }
+  };
+  // 업종 그림. 앱과 같은 그림이다(categories/LICENSE.txt).
+  var ICONS = {
+    '한식': 'korean',
+    '중식': 'chinese',
+    '일식': 'japanese',
+    '양식': 'western',
+    '아시아음식': 'asian',
+    '분식': 'bunsik',
+    '패스트푸드': 'fastfood',
+    '치킨': 'chicken',
+    '술집': 'bar',
+    '간식': 'snack',
+    '뷔페': 'buffet',
+    '퓨전요리': 'fusion',
+    '샤브샤브': 'shabu',
+    '철판요리': 'teppan',
+    '패밀리레스토랑': 'family',
+    '샐러드': 'salad',
+    '카페': 'cafe',
+    '고기': 'meat',
+    '편의점': 'convenience'
   };
   (function () {
     var status = document.getElementById('status');
@@ -83,6 +108,12 @@
       places.forEach(function (place) {
         var link = el('a');
         link.href = 'https://place.map.kakao.com/' + encodeURIComponent(place.place_id);
+        var icon = el('div', 'icon');
+        var image = el('img');
+        image.alt = '';
+        image.src = 'categories/' + (Object.prototype.hasOwnProperty.call(ICONS, place.category) ? ICONS[place.category] : 'uncategorized') + '.png';
+        icon.appendChild(image);
+        link.appendChild(icon);
         var text = el('div', 'text');
         text.appendChild(el('div', 'name', place.name));
         var meta = [place.category, place.visit_count >= 2 ? place.visit_count + '번 갔어요' : ''].filter(Boolean).join(', ');
